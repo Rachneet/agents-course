@@ -184,3 +184,4 @@ if __name__ == "__main__":
     print(f"Total Portfolio Value: {account.calculate_portfolio_value()}")
     print(f"Profit/Loss: {account.get_profit_loss()}")
     print(f"Transactions: {account.list_transactions()}")
+    

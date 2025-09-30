@@ -11,19 +11,19 @@ polygon_api_key = os.getenv("POLYGON_API_KEY")
 
 if is_paid_polygon or is_realtime_polygon:
     market_mcp = {
-        "command": "uvx",
+        "command": "/opt/miniconda3/bin/uvx",
         "args": ["--from", "git+https://github.com/polygon-io/mcp_polygon@v0.1.0", "mcp_polygon"],
         "env": {"POLYGON_API_KEY": polygon_api_key},
     }
 else:
-    market_mcp = {"command": "uv", "args": ["run", "market_server.py"]}
+    market_mcp = {"command": "/opt/miniconda3/bin/uv", "args": ["run", "market_server.py"]}
 
 
 # The full set of MCP servers for the trader: Accounts, Push Notification and the Market
 
 trader_mcp_server_params = [
-    {"command": "uv", "args": ["run", "accounts_server.py"]},
-    {"command": "uv", "args": ["run", "push_server.py"]},
+    {"command": "/opt/miniconda3/bin/uv", "args": ["run", "accounts_server.py"]},
+    {"command": "/opt/miniconda3/bin/uv", "args": ["run", "push_server.py"]},
     market_mcp,
 ]
 
@@ -32,7 +32,7 @@ trader_mcp_server_params = [
 
 def researcher_mcp_server_params(name: str):
     return [
-        {"command": "uvx", "args": ["mcp-server-fetch"]},
+        {"command": "/opt/miniconda3/bin/uvx", "args": ["mcp-server-fetch"]},
         {
             "command": "npx",
             "args": ["-y", "@modelcontextprotocol/server-brave-search"],

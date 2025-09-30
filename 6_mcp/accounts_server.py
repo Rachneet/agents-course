@@ -1,7 +1,17 @@
+from datetime import datetime
 from mcp.server.fastmcp import FastMCP
 from accounts import Account
 
 mcp = FastMCP("accounts_server")
+
+
+# @mcp.tool
+# async def get_current_date():
+#     """
+#     Get the current date and time. 
+#     """
+#     now = datetime.now()
+#     return now.strftime("%Y-%m-%d %H:%M:%S")
 
 @mcp.tool()
 async def get_balance(name: str) -> float:
